@@ -29,6 +29,7 @@
       ../../user/home-manager.nix
 
       ../../desktop/gnome.nix
+      # ../../desktop/hyprland.nix
       # ../../desktop/xmonad.nix
       # ../../desktop/i3.nix
 

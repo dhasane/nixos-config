@@ -25,6 +25,12 @@ in
   #   gnome-tweaks
   # ];
 
+  # Explicit cursor config — without KDE, there is no fallback for these.
+  environment.variables = {
+    XCURSOR_THEME = "Adwaita";
+    XCURSOR_SIZE = "24";
+  };
+
   programs.dconf.enable = true;
 
   programs.dconf.profiles.user.databases = [
@@ -51,6 +57,14 @@ in
         # org.gnome.desktop.interface clock-format 12h
         "org/gnome/desktop/interface" = {
           clock-format = "12h";
+          cursor-theme = "Adwaita";
+          cursor-size = lib.gvariant.mkInt32 24;
+        };
+
+        # Power button always suspends inside a GNOME session.
+        # Matches services.logind.powerKey for consistent behavior.
+        "org/gnome/settings-daemon/plugins/power" = {
+          power-button-action = "suspend";
         };
       };
     }
