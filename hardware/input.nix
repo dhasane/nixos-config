@@ -1,13 +1,15 @@
 { config, pkgs, ... }:
 
 {
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "latam";
-    variant = "nodeadkeys";
-    # options = "ctrl:swapcaps";
-    # options = "caps:ctrl_modifier"; # handled by keyd (tap=Esc, hold=Ctrl)
-  };
+  # Keyboard layout is configured in ~/.config/niri/config.kdl (xkb block).
+  # niri owns xkb for the Wayland session and propagates it to xwayland apps.
+  # The block below is kept commented for the case of moving back to an X11
+  # session (GNOME-on-Xorg, i3, etc.) — re-enable and keep in sync with niri.
+  # services.xserver.xkb = {
+  #   layout = "us,latam";
+  #   variant = "";
+  #   options = "grp:alt_shift_toggle,lv3:ralt_switch";
+  # };
 
   services.keyd.enable = true;
   services.keyd.keyboards.default = {

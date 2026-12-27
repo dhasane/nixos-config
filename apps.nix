@@ -35,7 +35,7 @@
 
     # krita
 
-    (emacs.pkgs.withPackages (epkgs: [
+    (emacs-pgtk.pkgs.withPackages (epkgs: [
       epkgs.jinx
     ]))
     gcc

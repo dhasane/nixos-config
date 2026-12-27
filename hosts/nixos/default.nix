@@ -28,13 +28,14 @@
       ../../user/shell.nix
       ../../user/home-manager.nix
 
-      ../../desktop/gnome.nix
+      # ../../desktop/gnome.nix
       # ../../desktop/hyprland.nix
+      ../../desktop/noctalia.nix
       # ../../desktop/xmonad.nix
       # ../../desktop/i3.nix
 
       # optional
-      # ../../containers.nix
+      ../../containers.nix
       ../../apps.nix
     ];
 }

@@ -17,6 +17,14 @@
       flake = false;
     };
 
+    # Wayland desktop shell (see desktop/noctalia.nix).
+    # Bump the version tag when new releases are cut:
+    # https://github.com/noctalia-dev/noctalia/releases
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/v5.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Secure Boot support (see system/lanzaboote.nix).
     # Bump the version tag when new releases are cut:
     # https://github.com/nix-community/lanzaboote/releases
@@ -26,7 +34,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, lanzaboote, myhome, ... }:
+  outputs = { self, nixpkgs, home-manager, lanzaboote, noctalia, myhome, ... }:
     let
       mkHost = name: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -38,6 +46,7 @@
           ./hosts/${name}
           home-manager.nixosModules.home-manager
           lanzaboote.nixosModules.lanzaboote
+          noctalia.nixosModules.default
         ];
       };
     in

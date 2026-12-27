@@ -33,4 +33,8 @@
   programs.git = {
     enable = true;
   };
+
+  # Power button: suspend everywhere (greeter, pre-login, non-GNOME sessions).
+  # GNOME overrides this inside an active session — see desktop/gnome.nix.
+  services.logind.settings.Login.HandlePowerKey = "suspend";
 }
